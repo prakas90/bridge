@@ -8,6 +8,7 @@ import com.google.firebase.ai.GenerativeModel
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.QuotaExceededException
 import com.google.firebase.ai.type.RequestTimeoutException
+import com.google.firebase.ai.type.ResponseStoppedException
 import com.google.firebase.ai.type.ServerException
 import com.google.firebase.ai.type.ThinkingLevel
 import com.google.firebase.ai.type.content
@@ -53,7 +54,8 @@ class LiveHostAiResponder {
                 thinkingConfig = thinkingConfig {
                     thinkingLevel = level
                 }
-                maxOutputTokens = 300
+                // Shared with internal thinking tokens on Gemini 3.x/4.x; set to 4096 so replies never stop early.
+                maxOutputTokens = 4096
             },
             systemInstruction = content {
                 text(
@@ -71,7 +73,7 @@ class LiveHostAiResponder {
     }
 
     private fun isTransientAiFailure(e: Exception): Boolean {
-        if (e is RequestTimeoutException || e is QuotaExceededException) {
+        if (e is RequestTimeoutException || e is QuotaExceededException || e is ResponseStoppedException) {
             return true
         }
         if (e is ServerException) {
@@ -111,7 +113,7 @@ class LiveHostAiResponder {
             if (!isTransientAiFailure(e)) {
                 throw e
             }
-            Log.w(TAG, "Primary model hit transient failure; falling back", e)
+            Log.w(TAG, "Primary model hit transient/token failure; falling back", e)
         }
         return withTimeout(FALLBACK_TIMEOUT_MS) { block(fallback) }
     }
@@ -144,11 +146,18 @@ class LiveHostAiResponder {
 
             val reply = runWithFallback(personaPrompt) { model ->
                 val buffer = StringBuilder()
-                model.generateContentStream(prompt).collect { chunk ->
-                    val delta = chunk.text
-                    if (!delta.isNullOrEmpty()) {
-                        buffer.append(delta)
+                try {
+                    model.generateContentStream(prompt).collect { chunk ->
+                        val delta = chunk.text
+                        if (!delta.isNullOrEmpty()) {
+                            buffer.append(delta)
+                        }
                     }
+                } catch (stopped: ResponseStoppedException) {
+                    if (buffer.isBlank()) {
+                        throw stopped
+                    }
+                    Log.w(TAG, "Stream stopped early (${stopped.message}); keeping partial spoken reply")
                 }
                 buffer.toString().trim()
             }

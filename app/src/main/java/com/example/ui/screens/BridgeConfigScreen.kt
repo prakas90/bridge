@@ -27,7 +27,6 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Save
-import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AssistChip
@@ -70,7 +69,6 @@ fun BridgeConfigScreen(
     onTestOnly: (BridgeConfig) -> Unit,
     onToggleDarkTheme: (Boolean) -> Unit,
     onOpenGuide: () -> Unit,
-    onOpenLogs: () -> Unit,
     contentPadding: PaddingValues,
 ) {
     var baseUrl by remember { mutableStateOf(config.baseUrl) }
@@ -127,15 +125,6 @@ fun BridgeConfigScreen(
                     style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(
-                    onClick = onOpenLogs,
-                    modifier = Modifier.testTag("bridge_logs_button"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Terminal,
-                        contentDescription = "Buka Logs Sistem",
-                    )
-                }
                 OutlinedButton(
                     onClick = onOpenGuide,
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),

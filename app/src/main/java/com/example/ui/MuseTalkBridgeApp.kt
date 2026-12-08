@@ -11,13 +11,13 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Dns
-import androidx.compose.material.icons.filled.MovieCreation
 import androidx.compose.material.icons.filled.RecordVoiceOver
+import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Dns
-import androidx.compose.material.icons.outlined.MovieCreation
 import androidx.compose.material.icons.outlined.RecordVoiceOver
+import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -46,7 +46,6 @@ import androidx.navigation.compose.rememberNavController
 import com.example.R
 import com.example.ui.components.VideoPlayerDialog
 import com.example.ui.screens.BridgeConfigScreen
-import com.example.ui.screens.GeminiAssistantScreen
 import com.example.ui.screens.GuideScreen
 import com.example.ui.screens.LiveHostScreen
 import com.example.ui.screens.LogsScreen
@@ -57,7 +56,6 @@ import com.example.ui.viewmodel.MuseTalkViewModel
 
 const val ROUTE_LIVE_HOST = "live_host"
 const val ROUTE_STUDIO = "studio"
-const val ROUTE_GEMINI = "gemini"
 const val ROUTE_RENDERS = "renders"
 const val ROUTE_BRIDGE = "bridge"
 const val ROUTE_LOGS = "logs"
@@ -82,16 +80,9 @@ private val navItems = listOf(
     NavDestinationItem(
         route = ROUTE_STUDIO,
         labelRes = R.string.nav_studio,
-        selectedIcon = Icons.Filled.MovieCreation,
-        unselectedIcon = Icons.Outlined.MovieCreation,
-        testTag = "nav_studio",
-    ),
-    NavDestinationItem(
-        route = ROUTE_GEMINI,
-        labelRes = R.string.nav_gemini,
         selectedIcon = Icons.Filled.AutoAwesome,
         unselectedIcon = Icons.Outlined.AutoAwesome,
-        testTag = "nav_gemini",
+        testTag = "nav_studio",
     ),
     NavDestinationItem(
         route = ROUTE_RENDERS,
@@ -106,6 +97,13 @@ private val navItems = listOf(
         selectedIcon = Icons.Filled.Dns,
         unselectedIcon = Icons.Outlined.Dns,
         testTag = "nav_bridge",
+    ),
+    NavDestinationItem(
+        route = ROUTE_LOGS,
+        labelRes = R.string.nav_logs,
+        selectedIcon = Icons.Filled.Terminal,
+        unselectedIcon = Icons.Outlined.Terminal,
+        testTag = "nav_logs",
     ),
 )
 
@@ -274,12 +272,6 @@ fun MuseTalkBridgeApp(viewModel: MuseTalkViewModel = viewModel()) {
                                 contentPadding = contentPadding,
                             )
                         }
-                        composable(ROUTE_GEMINI) {
-                            GeminiAssistantScreen(
-                                onOpenGuide = { navigateToGuide() },
-                                contentPadding = contentPadding,
-                            )
-                        }
                         composable(ROUTE_RENDERS) {
                             RendersScreen(
                                 jobs = jobs,
@@ -298,7 +290,6 @@ fun MuseTalkBridgeApp(viewModel: MuseTalkViewModel = viewModel()) {
                                 onTestOnly = { viewModel.checkBridgeHealth(it) },
                                 onToggleDarkTheme = { viewModel.setDarkTheme(it) },
                                 onOpenGuide = { navigateToGuide() },
-                                onOpenLogs = { navigateTo(ROUTE_LOGS) },
                                 contentPadding = contentPadding,
                             )
                         }
