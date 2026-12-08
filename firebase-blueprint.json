@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "GeminiUserProfile": {
+      "title": "GeminiUserProfile",
+      "description": "Google-authenticated user profile synced for the Google Gemini Q&A assistant.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching request.auth.uid."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google Sign-In."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address from Google Sign-In."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile avatar URL from Google Sign-In."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() at creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "GeminiChatMessage": {
+      "title": "GeminiChatMessage",
+      "description": "A single user question or Gemini AI answer inside the app's Google Gemini Q&A menu.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID matching request.auth.uid."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "description": "Message speaker role ('user' or 'assistant')."
+        },
+        "text": {
+          "type": "string",
+          "description": "Question or Gemini response content."
+        },
+        "topic": {
+          "type": "string",
+          "description": "Optional category or quick-prompt topic label."
+        },
+        "modelUsed": {
+          "type": "string",
+          "description": "Optional Gemini model identifier used to generate the answer."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() at creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "role", "text", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/GeminiUserProfile"
+      },
+      "description": "Owner-isolated Google user profile metadata."
+    },
+    "/users/{userId}/gemini_messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/GeminiChatMessage"
+      },
+      "description": "Owner-scoped multi-turn Google Gemini Q&A messages about MuseTalk Bridge."
+    }
+  }
+}

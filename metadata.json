@@ -1,0 +1,6 @@
+{
+  "name": "MuseTalk Bridge",
+  "description": "Android studio client and real-time audio/WebSocket bridge for MuseTalk lip-sync inference servers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

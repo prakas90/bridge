@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">MuseTalk Bridge</string>
+    <string name="nav_live_host">Live Host</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_gemini">Gemini</string>
+    <string name="nav_renders">Renders</string>
+    <string name="nav_bridge">Bridge</string>
+    <string name="nav_logs">Logs</string>
+    <string name="guide_title">Cara Penggunaan</string>
+    <string name="gemini_menu_title">Tanya Google Gemini</string>
+    <string name="gemini_menu_subtitle">Asisten pintar aplikasi &amp; panduan live TikTok</string>
+    <string name="gemini_google_login_cta">Login dengan Google</string>
+    <string name="cd_studio_banner">MuseTalk Studio visual backdrop</string>
+    <string name="cd_avatar_preview">Selected avatar preview</string>
+    <string name="cd_live_frame">Live WebSocket MuseTalk avatar frame</string>
+    <string name="mic_permission_rationale">Microphone permission is needed to record driving audio or stream live voice to your MuseTalk Bridge server.</string>
+</resources>
