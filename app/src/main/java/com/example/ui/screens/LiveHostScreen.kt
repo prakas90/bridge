@@ -916,11 +916,29 @@ fun LiveHostScreen(
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Text(
-                                text = "Masukkan username TikTok yang sedang live dan URL WebSocket relay (misalnya server Python TikTokLive atau wss:// relay berformat JSON {\"event\":\"comment\",\"user\":\"nama\",\"comment\":\"isi\"}).",
+                                text = "Pilih Mode 1 HP (ws://127.0.0.1:8765 jika pakai Termux di HP ini) atau Mode PC/Laptop (ganti dengan IP Wi-Fi PC Anda, port 8765).",
                                 style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.padding(12.dp),
                             )
                         }
+                    }
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        androidx.compose.material3.AssistChip(
+                            onClick = { relayUrlInput = "ws://127.0.0.1:8765" },
+                            label = { Text("Mode 1 HP (Termux)") },
+                            modifier = Modifier.testTag("preset_relay_phone_chip"),
+                        )
+                        androidx.compose.material3.AssistChip(
+                            onClick = { relayUrlInput = "ws://192.168.1.10:8765" },
+                            label = { Text("Mode PC / Wi-Fi") },
+                            modifier = Modifier.testTag("preset_relay_pc_chip"),
+                        )
                     }
 
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
